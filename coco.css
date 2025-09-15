@@ -1,0 +1,893 @@
+:root {
+  --green: #28a745; /* vert gazon */
+  --bronze: #cd7f32; /* bronze */
+  --text: #f2f2f2;
+  --overlay-bg: rgba(0,0,0,0.25);
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #111;
+  color: var(--text);
+}
+
+/* COUVERTURE */
+.cover {
+  width: 100%;
+  height: 250px; /* hauteur de la couv */
+  overflow: hidden;
+  position: relative;
+}
+
+.cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* CADRE PROFIL */
+.profile-overlay {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: absolute;
+  top: 170px; /* centré vertical sur la couv */
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.35); /* fond semi-transparent */
+  backdrop-filter: blur(8px);
+  padding: 20px 30px;
+  border-radius: 20px;
+  box-shadow: 0px 8px 25px rgba(0,0,0,0.35);
+  z-index: 1;
+  animation: fadeIn 1s ease-in-out;
+}
+
+/* AVATAR */
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 3px solid var(--green);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.avatar img:hover {
+  transform: scale(1.05);
+}
+
+/* INFOS PROFIL */
+.profile-info h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--green);
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+}
+
+.profile-info .age,
+.profile-info .title {
+  margin: 4px 0;
+  font-size: 16px;
+  color: var(--text);
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* MENU BOUTONS */
+.menu {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 100px; /* juste en dessous du cadre */
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.menu-btn {
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  background: linear-gradient(90deg, var(--green), var(--bronze));
+  color: #fff;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.menu-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+  .profile-overlay {
+    flex-direction: column;
+    top: 100px;
+    gap: 15px;
+    padding: 15px 20px;
+  }
+
+  .avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .profile-info h1 {
+    font-size: 20px;
+  }
+
+  .profile-info .age,
+  .profile-info .title {
+    font-size: 14px;
+  }
+
+  .menu {
+    flex-direction: column;
+    margin-top: 180px;
+  }
+}
+
+
+
+
+
+
+/* SECTION À PROPOS */
+.about-section {
+  padding: 80px 5%;
+  background: #111;
+  color: var(--text);
+}
+
+.about-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.about-text {
+  flex: 1 1 500px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.about-text h2 {
+  font-size: 28px;
+  color: var(--green);
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.about-text p {
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+.about-text strong {
+  color: var(--bronze);
+  font-weight: 700;
+}
+
+.about-image {
+  flex: 1 1 300px;
+  display: flex;
+  justify-content: center; /* centre horizontalement */
+  align-items: center;     /* centre verticalement */
+  background: rgba(0,0,0,0.25);
+  padding: 20px;
+  border-radius: 20px;
+  max-width: 400px;
+  height: auto;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+}
+
+.about-image img {
+  width: 100%;      /* remplissage horizontal du cadre */
+  height: auto;     /* ajuste la hauteur automatiquement */
+  object-fit: cover;/* garde le ratio 3:4 tout en remplissant le cadre */
+  border-radius: 15px;
+  transition: transform 0.4s ease;
+}
+
+.about-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+  .about-content {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .about-text {
+    flex: 1 1 100%;
+  }
+
+  .about-image {
+    flex: 1 1 80%;
+    max-width: 400px;
+    margin-bottom: 30px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ====== FORMATION ====== */
+.card {
+  padding: 80px 5%;
+  background: rgba(0,0,0,0.85); /* fond noir semi-transparent */
+  color: var(--text);
+  position: relative;
+}
+
+/* Garde l'image juste pour la section formation */
+#formation.card {
+  background: url('images/aiacous.png') center/cover no-repeat;
+}
+
+
+.card h2 {
+  font-family: 'Poppins', sans-serif; /* ou une autre police moderne */
+  font-size: 40px; /* plus grand que le précédent */
+  color: var(--green); /* vert gazon */
+  margin-bottom: 50px;
+  text-align: center;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.6); /* pour le relief */
+  letter-spacing: 2px; /* un petit espacement des lettres */
+}
+
+/* Formation rows: deux lignes */
+.formation-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+}
+
+/* Chaque carte formation */
+.formation-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  background: rgba(0,0,0,0.45); /* transparence pour voir l'arrière-plan */
+  padding: 25px 20px;
+  border-radius: 20px;
+  width: 45%;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.formation-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.6);
+}
+
+/* Image wrapper */
+.img-wrapper {
+  width: 180px;
+  height: 120px; /* carré pour uniformité */
+  display: flex;
+  justify-content: center; /* centre horizontalement */
+  align-items: center;     /* centre verticalement */
+  overflow: hidden;
+  margin: 0 auto;          /* centre le wrapper dans la carte */
+}
+
+.img-wrapper img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+
+.img-wrapper img:hover {
+  transform: scale(1.05);
+}
+
+/* Infos formation */
+.formation-info {
+  text-align: center;
+}
+
+.formation-info h3 {
+  margin: 8px 0 6px 0;
+  font-size: 18px;
+  color: var(--bronze);
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.formation-info .meta {
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 6px;
+  font-style: italic;
+}
+
+.formation-info p {
+  margin: 4px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #f2f2f2;
+}
+
+/* Responsive */
+@media(max-width: 900px) {
+  .formation-item {
+    width: 100%;
+  }
+
+  .img-wrapper {
+    width: 180px;
+  }
+
+  .formation-info h3 {
+    font-size: 16px;
+  }
+
+  .formation-info p,
+  .formation-info .meta {
+    font-size: 14px;
+  }
+}
+
+
+
+
+
+
+
+
+/* ========== Autres Formations (intégré au style existant) ========== */
+.autres-formations {
+  background: #fff;
+  padding: 60px 5%;
+  color: #111;
+  font-family: var(--font-family, 'Inter', sans-serif);
+}
+
+.af-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  gap: 36px;
+  align-items: stretch;       /* aligne haut/bas */
+  min-height: 420px;          /* ajuste la hauteur globale (modifie si besoin) */
+}
+
+/* GAUCHE - carousel */
+.af-left {
+  flex: 1 1 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.af-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 560px;     /* largeur image */
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.af-slide {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.12);
+}
+
+/* image visible */
+.af-slide.active {
+  display: block;
+}
+
+/* Flèches - rectangles stylés (pas de cercle), fixées par-dessus l'image */
+.af-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  background: rgba(255,255,255,0.85);
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;             /* léger arrondi */
+  font-size: 28px;
+  color: var(--green);
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(14,165,164,0.10); /* ombre claire */
+  transition: transform .18s ease, background .18s ease, color .18s ease;
+}
+
+/* position des flèches */
+.af-prev { left: 12px; }
+.af-next { right: 12px; }
+
+.af-arrow:hover {
+  transform: translateY(-50%) scale(1.06);
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(14,165,164,0.18);
+}
+
+/* DROITE - texte (aligné verticalement pour coller à la hauteur image) */
+.af-right {
+  flex: 1 1 50%;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Titres coherents avec le reste */
+.af-right h2 {
+  margin: 0 0 8px 0;
+  font-size: 32px;
+  color: var(--green);
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.06);
+}
+
+.af-right h3 {
+  margin: 0 0 18px 0;
+  font-size: 20px;
+  color: var(--bronze);
+}
+
+/* texte */
+.af-right p {
+  margin-bottom: 14px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #222;
+  text-align: justify;
+}
+
+/* mots-clés mis en valeur */
+.af-kw {
+  color: var(--green);
+  font-weight: 700;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.07);
+}
+
+/* responsive: empilement vertical */
+@media (max-width: 900px) {
+  .af-inner { flex-direction: column; min-height: auto; }
+  .af-left, .af-right { flex-basis: 100%; max-width: 100%; }
+  .af-carousel { max-width: 100%; }
+  .af-arrow { display: inline-flex; padding: 8px 10px; font-size: 22px; }
+}
+
+
+
+
+
+
+
+
+
+
+/* Section Expériences */
+#experience {
+  padding: 80px 5%;
+  background: #111;
+  color: #f2f2f2;
+}
+
+#experience h2 {
+  font-size: 42px;
+  text-align: center;
+  margin-bottom: 60px;
+  color: #28a745;
+}
+
+/* Chaque stage */
+.exp-item {
+  display: flex;
+  gap: 40px;
+  align-items: stretch;
+  margin-bottom: 60px;
+}
+
+/* Inverser texte et médias pour le deuxième stage */
+.exp-item.exp-reverse {
+  flex-direction: row-reverse;
+}
+
+/* Texte et médias */
+.exp-left, .exp-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Carrousel vidéos / images */
+.exp-carousel {
+  position: relative;
+  width: 100%;
+}
+
+.exp-slide {
+  display: none;
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.exp-slide.active {
+  display: block;
+}
+
+.exp-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.85);
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 28px;
+  color: #28a745;
+  cursor: pointer;
+}
+
+.exp-prev { left: 10px; }
+.exp-next { right: 10px; }
+
+/* Texte */
+.exp-right h3, .exp-left h3 {
+  font-size: 24px;
+  color: #28a745;
+  margin-bottom: 12px;
+}
+
+.exp-right p, .exp-left p {
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 12px;
+  text-align: justify;
+}
+
+/* Responsive */
+@media(max-width:900px){
+  .exp-item, .exp-item.exp-reverse {
+    flex-direction: column;
+    gap: 25px;
+  }
+  .exp-arrow { font-size: 22px; padding: 8px; }
+}
+
+
+
+
+
+
+
+
+
+/* Conteneur global */
+.skills-lang-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+  margin-bottom: 60px;
+}
+
+/* Sections */
+.skills-lang-row > section {
+  flex: 1 1 380px;
+  padding: 25px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.skills-lang-row > section:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+/* Titres en vert bronze */
+.skills-lang-row h2 {
+  font-size: 30px;
+  color: #b5a642; 
+  margin-bottom: 25px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Grilles */
+.skills-grid, .langs-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+/* Niveaux : level1 plus haut */
+.level1 .skill, .level1 .lang {
+  background: rgba(181, 166, 66, 0); /* vert bronze transparent */
+  border: 2px solid rgba(0, 70, 15, 0);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  
+}
+
+.level2 .skill, .level2 .lang {
+  background: rgba(181, 166, 66, 0);
+}
+
+/* Cartes compétences et langues */
+.skill, .lang {
+  width: 140px;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  text-align: center;
+  color: #fff;
+  font-weight: 500;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.skill:hover, .lang:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 0 25px rgba(181,166,66,0.4);
+}
+
+/* Images */
+.skill img, .lang img {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.1);
+  padding: 5px;
+}
+
+/* Texte */
+.skill span, .lang span {
+  font-size: 14px;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width:900px) {
+  .skills-lang-row {
+    flex-direction: column;
+    gap: 25px;
+  }
+  .skills-grid, .langs-grid {
+    justify-content: center;
+  }
+}
+
+
+
+
+
+
+
+/* ====== CENTRES D’INTERET ====== */
+/* Section Centres d’intérêt */
+.interests-section {
+  background-color: rgb(0, 0, 0); /* fond noir légèrement transparent */
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  color: #e6eef6; /* texte clair sur fond sombre */
+}
+.interests-section h2 {
+  color: #b5a642; /* vert bronze */
+  font-size: 28px;
+  margin-bottom: 24px;
+  border-left: 4px solid #b5a642;
+  padding-left: 12px;
+}
+
+.interests-row {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.interests-text {
+  flex: 1 1 450px;
+  color: #e6eef6;
+}
+
+.interests-text h3 {
+  color: #42b544;
+  font-size: 18px;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.interests-text p {
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.interests-text strong {
+  color: #ffffff;
+}
+
+/* Carrousel */
+.interests-carousel {
+  flex: 1 1 400px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.interests-carousel img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px rgba(14,165,164,0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.interests-carousel img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 24px rgba(14,165,164,0.3);
+}
+
+.interests-carousel button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(25, 204, 9, 0.626);
+  border: none;
+  color: white;
+  font-size: 24px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 8px;
+  z-index: 10;
+  transition: background-color 0.3s;
+}
+
+.interests-carousel button:hover {
+  background-color: rgba(6, 110, 53, 0.831);
+}
+
+.interests-carousel .prev {
+  left: -20px;
+}
+
+.interests-carousel .next {
+  right: -20px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .interests-row {
+    flex-direction: column;
+  }
+}
+
+
+
+
+
+/* Même couleur pour tous ces titres */
+.competences-techniques h2,
+.competences-linguistiques h2,
+.interests-section h2 {
+  color: #f7c04a; /* Mets ici la couleur de "Le Bon Manager Industriel" */
+}
+
+
+
+
+
+
+
+
+/* Section Contact */
+.contact-section {
+  background: rgba(0, 0, 0, 0.9);
+  padding: 50px;
+  border-radius: 16px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.6);
+  color: var(--text);
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+.contact-section h2 {
+  color: #057417;
+  font-size: 30px;
+  margin-bottom: 30px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Conteneur horizontal */
+.contact-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+/* Chaque item contact */
+.contact-item {
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  gap: 10px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.contact-item:hover {
+  transform: translateY(-3px);
+  color: #f7c04a;
+}
+
+.contact-item a {
+  color: #f7c04a;
+  text-decoration: none;
+}
+
+.contact-item a:hover {
+  text-decoration: underline;
+}
+
+/* Icône LinkedIn */
+.linkedin-icon {
+  width: 32px;
+  height: 32px;
+  transition: transform 0.2s ease;
+}
+
+.linkedin-icon:hover {
+  transform: scale(1.2);
+}
