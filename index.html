@@ -463,12 +463,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const nextBtn = document.querySelector('.interests-carousel .next');
 
   prevBtn.addEventListener('click', () => {
-    currentIndex = (currentIndex - 1 + images.length) % images.length;
+
+    if(currentIndex===0){
+      currentIndex=9;
+      
+      }
+    else{ currentIndex-=currentIndex ;}
+    
+  
     carouselImage.src = images[currentIndex];
   });
 
   nextBtn.addEventListener('click', () => {
-    currentIndex = (currentIndex + 1) % images.length;
+     if(currentIndex===9){
+      currentIndex=0;
+      
+      }
+    else{ currentIndex+=currentIndex ;}
     carouselImage.src = images[currentIndex];
   });
 </script>
